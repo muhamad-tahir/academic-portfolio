@@ -57,7 +57,7 @@ export function FirstSection() {
             transition={{ duration: 0.6 }}
             className="font-mono text-[11px] uppercase tracking-[0.3em] text-[#0a1a0e] mb-7 [text-shadow:0_0_10px_rgba(238,244,238,0.95)]"
           >
-            · Graduate Studentt · Korea University · EECSL
+            · Graduate Student · Korea University · EECSL
           </motion.p>
 
           {/* Name */}

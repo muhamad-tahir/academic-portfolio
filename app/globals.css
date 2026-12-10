@@ -1,0 +1,189 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Light mode */
+:root {
+  --background: #ffffff;
+  --foreground: #1a3520;
+
+  --card: #ffffff;
+  --card-foreground: #1a3520;
+
+  --popover: #ffffff;
+  --popover-foreground: #1a3520;
+
+  --primary: #1a3520;
+  --primary-foreground: #ffffff;
+
+  --secondary: #eef5ef;
+  --secondary-foreground: #2d5035;
+
+  --muted: #eef5ef;
+  --muted-foreground: #7f9e87;
+
+  --accent: #e5f0e7;
+  --accent-foreground: #1a3520;
+
+  --destructive: #dc2626;
+
+  --border: #dce8de;
+  --input: #dce8de;
+  --ring: #90aa98;
+
+  --chart-1: #1a3520;
+  --chart-2: #4f7057;
+  --chart-3: #7f9e87;
+  --chart-4: #b8cdbb;
+  --chart-5: #eef5ef;
+
+  --radius: 0.625rem;
+
+  --sidebar: #f7faf7;
+  --sidebar-foreground: #1a3520;
+  --sidebar-primary: #1a3520;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef5ef;
+  --sidebar-accent-foreground: #1a3520;
+  --sidebar-border: #dce8de;
+  --sidebar-ring: #90aa98;
+
+  --section-background: #ffffff;
+  --nav-background: rgba(255, 255, 255, 0.84);
+  --soft-background: #eef5ef;
+  --toggle-background: #ffffff;
+}
+
+/* Dark mode */
+.dark {
+  --background: #101312;
+  --foreground: #edf5ef;
+
+  --card: #171a18;
+  --card-foreground: #edf5ef;
+
+  --popover: #171a18;
+  --popover-foreground: #edf5ef;
+
+  --primary: #edf5ef;
+  --primary-foreground: #101312;
+
+  --secondary: #1b241e;
+  --secondary-foreground: #d8e7db;
+
+  --muted: #1b241e;
+  --muted-foreground: #91a898;
+
+  --accent: #263129;
+  --accent-foreground: #edf5ef;
+
+  --destructive: #ef4444;
+
+  --border: rgba(180, 205, 185, 0.18);
+  --input: rgba(180, 205, 185, 0.22);
+  --ring: #6f8d74;
+
+  --chart-1: #edf5ef;
+  --chart-2: #b8cdbb;
+  --chart-3: #91a898;
+  --chart-4: #4f7057;
+  --chart-5: #263129;
+
+  --sidebar: #171a18;
+  --sidebar-foreground: #edf5ef;
+  --sidebar-primary: #edf5ef;
+  --sidebar-primary-foreground: #101312;
+  --sidebar-accent: #1b241e;
+  --sidebar-accent-foreground: #edf5ef;
+  --sidebar-border: rgba(180, 205, 185, 0.18);
+  --sidebar-ring: #6f8d74;
+
+  --section-background: #101312;
+  --nav-background: rgba(16, 19, 18, 0.86);
+  --soft-background: #1b241e;
+  --toggle-background: #171a18;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    @apply font-sans;
+  }
+}

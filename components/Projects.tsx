@@ -40,7 +40,7 @@ const projects: Project[] = [
       },
       {
         label: "View Project Report",
-        url: "#", // Replace with actual PDF URL
+        url: "/reports/Induction-Motor-VF-Control.pdf", // Replace with actual PDF URL
         kind: "pdf",
       },
     ],
@@ -64,7 +64,7 @@ const projects: Project[] = [
       },
       {
         label: "View Project Report",
-        url: "#", // Replace with actual PDF URL
+        url: "/reports/DC-Motor-Drive-WPT.pdf", // Replace with actual PDF URL
         kind: "pdf",
       },
     ],
@@ -88,7 +88,7 @@ const projects: Project[] = [
       },
       {
         label: "View Project Report",
-        url: "#", // Replace with actual PDF URL
+        url: "/reports/Sensorless-PMSM-Control.pdf", // Replace with actual PDF URL
         kind: "pdf",
       },
     ],
@@ -113,7 +113,7 @@ const projects: Project[] = [
       },
       {
         label: "View Project Report",
-        url: "#", // Replace with actual PDF URL
+        url: "/reports/Three-Phase-Inverter.pdf", // Replace with actual PDF URL
         kind: "pdf",
       },
     ],
@@ -137,7 +137,7 @@ const projects: Project[] = [
       },
       {
         label: "View Project Report",
-        url: "#", // Replace with actual PDF URL
+        url: "/reports/Digital-Waveform-Generator.pdf", // Replace with actual PDF URL
         kind: "pdf",
       },
     ],
@@ -156,12 +156,12 @@ const projects: Project[] = [
     links: [
       {
         label: "View on GitHub",
-        url: "https://github.com/muhamad-tahir/power-station-design", // Replace with actual GitHub URL
+        url: "https://github.com/muhamad-tahir/power-system-fault-analysis", // Replace with actual GitHub URL
         kind: "github",
       },
       {
         label: "View Project Report",
-        url: "#", // Replace with actual PDF URL
+        url: "/reports/Power-System-Fault-Analysis.pdf", // Replace with actual PDF URL
         kind: "pdf",
       },
     ],
@@ -180,12 +180,12 @@ const projects: Project[] = [
     links: [
       {
         label: "View on GitHub",
-        url: "#", // Replace with actual GitHub URL
+        url: "https://github.com/muhamad-tahir/power-station-design", // Replace with actual GitHub URL
         kind: "github",
       },
       {
         label: "View Project Report",
-        url: "#", // Replace with actual PDF URL
+        url: "/reports/Power-Station-Design.pdf", // Replace with actual PDF URL
         kind: "pdf",
       },
     ],

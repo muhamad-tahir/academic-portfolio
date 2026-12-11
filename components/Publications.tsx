@@ -62,7 +62,7 @@ const publications: Publication[] = [
   },
   {
     label: "PDF",
-    url: "/papers/search-coils.pdf",
+    url: "/papers/Search-Coil-Design-ECCE-2026.pdf",
   },
 ],
   },
@@ -88,7 +88,7 @@ const publications: Publication[] = [
   },
   {
     label: "PDF",
-    url: "/papers/search-coils.pdf",
+    url: "/papers/Yoke-Flux-ECCE-2026.pdf",
   },
 ],
   },
@@ -112,11 +112,11 @@ const publications: Publication[] = [
   links: [
   {
     label: "Paper",
-    url: "#",
+    url: "https://dialoguesreview.com/index.php/2/article/view/398?articlesBySameAuthorPage=1",
   },
   {
     label: "PDF",
-    url: "/papers/search-coils.pdf",
+    url: "/papers/Solar-Smart-Grid.pdf",
   },
 ],
   },

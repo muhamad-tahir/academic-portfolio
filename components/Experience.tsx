@@ -104,7 +104,7 @@ const experiences: ExperienceItem[] = [
           },
           {
             label: "View Project Report",
-            url: "#", // Replace with actual PDF URL
+            url: "/reports/Robotic-Refueling-Arm.pdf", // Replace with actual PDF URL
             kind: "pdf",
           },
         ],

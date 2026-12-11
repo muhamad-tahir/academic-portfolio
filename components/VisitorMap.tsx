@@ -59,17 +59,21 @@ export function VisitorMap() {
       id="visitors"
       className="bg-white transition-colors duration-300 dark:bg-[#07120a]"
     >
+      {/* Centered heading */}
       <div className="mb-8">
-        <div className="flex items-center gap-4">
+        <div className="flex items-center justify-center gap-4">
           <span className="block h-px w-6 bg-[#c0d4c2] transition-colors duration-300 dark:bg-[#29412f]" />
 
           <h2 className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#90aa98] transition-colors duration-300 dark:text-[#7f9e87]">
             Visitors
           </h2>
+
+          <span className="block h-px w-6 bg-[#c0d4c2] transition-colors duration-300 dark:bg-[#29412f]" />
         </div>
       </div>
 
-      <div className="w-full max-w-[479px] overflow-hidden rounded-md border border-[#c0d4c2]/50 p-3 transition-colors duration-300 dark:border-[#29412f]">
+      {/* Centered visitor map */}
+      <div className="mx-auto w-full max-w-[479px] overflow-hidden rounded-md border border-[#c0d4c2]/50 p-3 transition-colors duration-300 dark:border-[#29412f]">
         <div
           ref={containerRef}
           className="relative w-full overflow-hidden rounded-sm"

@@ -37,30 +37,42 @@
       transition: transform 0.2s ease;
       pointer-events: none;
       user-select: none;
+
+      /* Hide original zoom buttons */
+      clip-path: polygon(
+        0 0,
+        100% 0,
+        100% 100%,
+        23px 100%,
+        23px calc(100% - 42px),
+        0 calc(100% - 42px)
+      );
     }
 
+    /* Custom zoom controls */
     .zoom-controls {
       position: absolute;
-      bottom: 8px;
-      left: 8px;
+      bottom: 4px;
+      left: 4px;
       z-index: 10;
       display: flex;
       flex-direction: column;
       border: 1px solid #c0d4c2;
-      border-radius: 3px;
+      border-radius: 2px;
       overflow: hidden;
     }
 
     .zoom-controls button {
-      width: 25px;
-      height: 25px;
+      width: 16px;
+      height: 16px;
       padding: 0;
       border: none;
       background: #ffffff;
       color: #526b58;
       font-family: Arial, sans-serif;
-      font-size: 17px;
+      font-size: 13px;
       font-weight: bold;
+      line-height: 16px;
       cursor: pointer;
     }
 
@@ -91,6 +103,7 @@
     />
 
     <div class="zoom-controls">
+
       <button
         id="zoom-in"
         type="button"
@@ -102,6 +115,7 @@
         type="button"
         aria-label="Zoom out"
       >−</button>
+
     </div>
 
   </div>

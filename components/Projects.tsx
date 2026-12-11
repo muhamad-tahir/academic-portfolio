@@ -1,4 +1,3 @@
-
 "use client";
 
 import { PageSection } from "@/components/PageSection";
@@ -47,6 +46,31 @@ const projects: Project[] = [
   },
   {
     title:
+      "Three-Phase Inverter Modulation Using SVPWM, DPWM30, and Holtz Overmodulation",
+    description:
+      "Implemented SVPWM and DPWM30 using offset modulation and applied Holtz overmodulation. Compared inverter voltage waveforms across linear modulation, overmodulation, and six-step operating regions.",
+    keywords: [
+      "MATLAB/Simulink",
+      "SVPWM",
+      "DPWM30",
+      "Holtz Overmodulation",
+      "Power Electronics",
+    ],
+    links: [
+      {
+        label: "View on GitHub",
+        url: "https://github.com/muhamad-tahir/three-phase-inverter-modulation", // Replace with actual GitHub URL
+        kind: "github",
+      },
+      {
+        label: "View Project Report",
+        url: "/reports/Three-Phase-Inverter.pdf", // Replace with actual PDF URL
+        kind: "pdf",
+      },
+    ],
+  },
+  {
+    title:
       "Simulation of a DC Motor Drive and a Resonant Wireless Power Transfer System",
     description:
       "Modeled DC motor current and speed control and sized resonant capacitors for a 100 kHz LCL–LC wireless power transfer system. Investigated dynamic drive performance and coil waveforms under different magnetic coupling conditions.",
@@ -89,31 +113,6 @@ const projects: Project[] = [
       {
         label: "View Project Report",
         url: "/reports/Sensorless-PMSM-Control.pdf", // Replace with actual PDF URL
-        kind: "pdf",
-      },
-    ],
-  },
-  {
-    title:
-      "Three-Phase Inverter Modulation Using SVPWM, DPWM30, and Holtz Overmodulation",
-    description:
-      "Implemented SVPWM and DPWM30 using offset modulation and applied Holtz overmodulation. Compared inverter voltage waveforms across linear modulation, overmodulation, and six-step operating regions.",
-    keywords: [
-      "MATLAB/Simulink",
-      "SVPWM",
-      "DPWM30",
-      "Holtz Overmodulation",
-      "Power Electronics",
-    ],
-    links: [
-      {
-        label: "View on GitHub",
-        url: "https://github.com/muhamad-tahir/three-phase-inverter-modulation", // Replace with actual GitHub URL
-        kind: "github",
-      },
-      {
-        label: "View Project Report",
-        url: "/reports/Three-Phase-Inverter.pdf", // Replace with actual PDF URL
         kind: "pdf",
       },
     ],

@@ -61,7 +61,7 @@ const experiences: ExperienceItem[] = [
         collaborator: {
           label: "Collaborator",
           name: "Sungwoo Choe",
-          url: "#", // Add actual profile URL later
+          url: "https://ieeexplore.ieee.org/author/365633816809564", // Add actual profile URL later
         },
         bullets: [
           "Evaluated a single-turn search coil wound around the stator yoke of an induction motor for detecting rotor faults and harvesting energy to charge a battery for wireless condition monitoring.",

@@ -127,7 +127,7 @@ export function FirstSection() {
             </a>
 
             <a
-              href="YOUR_GITHUB_PROFILE_LINK"
+              href="https://github.com/muhamad-tahir"
               target="_blank"
               rel="noopener noreferrer"
               title="GitHub"
@@ -140,7 +140,7 @@ export function FirstSection() {
             <span className="w-px h-5 bg-[#a0c0a8]" />
 
             <a
-              href="/Muhammad-Tahir-CV.pdf"
+              href="/CV.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="font-mono text-[11px] font-semibold text-black hover:text-[#0a1a0e] transition-colors border border-black/80 hover:border-black bg-[#eef4ee]/92 px-3 py-1.5 shadow-[0_0_12px_rgba(238,244,238,0.95)]"

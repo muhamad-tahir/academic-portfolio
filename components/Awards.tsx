@@ -19,7 +19,7 @@ const awards: Award[] = [
     date: "Sept 2025",
     title:
       "Recipient of the Fully Funded Korea University–SK Global Scholarship, Sponsored by SK hynix",
-    certificate: "#",
+    certificate: "/certificates/SK-Global-Scholarship-Certificate.pdf",
   },
   {
     date: "Aug 2020",

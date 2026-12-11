@@ -34,7 +34,15 @@ const newsItems = [
         <span>
           “Design Considerations for Search Coils Used for Stray Flux
           Monitoring of Rotating Machines”
-        </span>.
+        </span>.{" "}
+        <a
+          href="/presentations/ECCE-2026-Search-Coils.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-bold"
+        >
+          [Presentation]
+        </a>
       </>
     ),
   },
@@ -51,7 +59,15 @@ const newsItems = [
         <span>
           “Yoke Flux Measurement in Induction Motors for Fault Detection
           and Energy Harvesting”
-        </span>.
+        </span>.{" "}
+        <a
+          href="/presentations/ECCE-2026-Yoke-Flux.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-bold"
+        >
+          [Presentation]
+        </a>
       </>
     ),
   },

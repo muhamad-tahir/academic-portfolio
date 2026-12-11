@@ -9,7 +9,7 @@ import { ProfessionalService } from "@/components/ProfessionalService";
 import { NewsSection } from "@/components/NewsSection";
 import { Contact } from "@/components/Contact";
 import { VisitorMap } from "@/components/VisitorMap";
-
+import { Footer } from "@/components/Footer";
 export default function Mainpage() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-background text-foreground transition-colors duration-300">
@@ -24,6 +24,7 @@ export default function Mainpage() {
       <NewsSection />
       <Contact />
       <VisitorMap />
+      <Footer />
     </div>
   );
 }

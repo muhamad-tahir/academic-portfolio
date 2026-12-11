@@ -99,7 +99,7 @@ const experiences: ExperienceItem[] = [
         links: [
           {
             label: "View on GitHub",
-            url: "#", // Replace with actual GitHub URL
+            url: "https://github.com/muhamad-tahir/automated-refueling-robotic-arm", // Replace with actual GitHub URL
             kind: "github",
           },
           {

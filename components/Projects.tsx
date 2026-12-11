@@ -35,7 +35,7 @@ const projects: Project[] = [
     links: [
       {
         label: "View on GitHub",
-        url: "#", // Replace with actual GitHub URL
+        url: "https://github.com/muhamad-tahir/induction-motor-vf-control", // Replace with actual GitHub URL
         kind: "github",
       },
       {
@@ -59,7 +59,7 @@ const projects: Project[] = [
     links: [
       {
         label: "View on GitHub",
-        url: "#", // Replace with actual GitHub URL
+        url: "https://github.com/muhamad-tahir/dc-motor-drive-and-wpt", // Replace with actual GitHub URL
         kind: "github",
       },
       {
@@ -83,7 +83,7 @@ const projects: Project[] = [
     links: [
       {
         label: "View on GitHub",
-        url: "#", // Replace with actual GitHub URL
+        url: "https://github.com/muhamad-tahir/sensorless-pmsm-control", // Replace with actual GitHub URL
         kind: "github",
       },
       {
@@ -108,7 +108,7 @@ const projects: Project[] = [
     links: [
       {
         label: "View on GitHub",
-        url: "#", // Replace with actual GitHub URL
+        url: "https://github.com/muhamad-tahir/three-phase-inverter-modulation", // Replace with actual GitHub URL
         kind: "github",
       },
       {
@@ -132,7 +132,7 @@ const projects: Project[] = [
     links: [
       {
         label: "View on GitHub",
-        url: "#", // Replace with actual GitHub URL
+        url: "https://github.com/muhamad-tahir/digital-waveform-generator", // Replace with actual GitHub URL
         kind: "github",
       },
       {
@@ -156,7 +156,7 @@ const projects: Project[] = [
     links: [
       {
         label: "View on GitHub",
-        url: "#", // Replace with actual GitHub URL
+        url: "https://github.com/muhamad-tahir/power-station-design", // Replace with actual GitHub URL
         kind: "github",
       },
       {

@@ -2,22 +2,188 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <base target="_blank">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
   <style>
     html, body {
       margin: 0;
       padding: 0;
-      background: transparent;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
+      background: #526b58;
+    }
+
+    #map-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #map-container:active {
+      cursor: grabbing;
+    }
+
+    #visitor-map {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      transform-origin: center center;
+      transition: transform 0.2s ease;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .zoom-controls {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #c0d4c2;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .zoom-controls button {
+      width: 25px;
+      height: 25px;
+      padding: 0;
+      border: none;
+      background: #ffffff;
+      color: #526b58;
+      font-family: Arial, sans-serif;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .zoom-controls button + button {
+      border-top: 1px solid #c0d4c2;
+    }
+
+    .zoom-controls button:hover {
+      background: #e5eee6;
+    }
+
+    .zoom-controls button:disabled {
+      color: #b1c8b5;
+      cursor: default;
     }
   </style>
 </head>
+
 <body>
-  <script
-    type="text/javascript"
-    id="mapmyvisitors"
-    src="https://mapmyvisitors.com/map.js?cl=e5eee6&w=453&t=n&d=cyH5MDpmVTYXWqAKoVFs6DdMC5DAjh2Ei5TCCfnrNhc&co=526b58&cmo=e05252&cmn=f4c542">
+
+  <div id="map-container">
+
+    <img
+      id="visitor-map"
+      src="https://mapmyvisitors.com/map.png?cl=e5eee6&amp;w=453&amp;t=n&amp;d=cyH5MDpmVTYXWqAKoVFs6DdMC5DAjh2Ei5TCCfnrNhc&amp;co=526b58&amp;cmo=e05252&amp;cmn=f4c542"
+      alt="Global visitor locations"
+      draggable="false"
+    />
+
+    <div class="zoom-controls">
+      <button
+        id="zoom-in"
+        type="button"
+        aria-label="Zoom in"
+      >+</button>
+
+      <button
+        id="zoom-out"
+        type="button"
+        aria-label="Zoom out"
+      >−</button>
+    </div>
+
+  </div>
+
+  <script>
+    const map = document.getElementById("visitor-map");
+    const container = document.getElementById("map-container");
+    const zoomIn = document.getElementById("zoom-in");
+    const zoomOut = document.getElementById("zoom-out");
+
+    let zoom = 1;
+    let x = 0;
+    let y = 0;
+
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    function updateMap() {
+      const maxX = container.clientWidth * (zoom - 1) / 2;
+      const maxY = container.clientHeight * (zoom - 1) / 2;
+
+      x = Math.max(-maxX, Math.min(maxX, x));
+      y = Math.max(-maxY, Math.min(maxY, y));
+
+      map.style.transform =
+        `translate(${x}px, ${y}px) scale(${zoom})`;
+
+      zoomIn.disabled = zoom >= 3;
+      zoomOut.disabled = zoom <= 1;
+    }
+
+    zoomIn.addEventListener("click", function() {
+      zoom = Math.min(zoom + 0.5, 3);
+      updateMap();
+    });
+
+    zoomOut.addEventListener("click", function() {
+      zoom = Math.max(zoom - 0.5, 1);
+
+      if (zoom === 1) {
+        x = 0;
+        y = 0;
+      }
+
+      updateMap();
+    });
+
+    container.addEventListener("pointerdown", function(event) {
+      if (event.target.closest("button")) return;
+      if (zoom === 1) return;
+
+      dragging = true;
+
+      startX = event.clientX - x;
+      startY = event.clientY - y;
+
+      container.setPointerCapture(event.pointerId);
+      map.style.transition = "none";
+    });
+
+    container.addEventListener("pointermove", function(event) {
+      if (!dragging) return;
+
+      x = event.clientX - startX;
+      y = event.clientY - startY;
+
+      updateMap();
+    });
+
+    function stopDragging() {
+      dragging = false;
+      map.style.transition = "transform 0.2s ease";
+    }
+
+    container.addEventListener("pointerup", stopDragging);
+    container.addEventListener("pointercancel", stopDragging);
+
+    window.addEventListener("resize", updateMap);
+
+    updateMap();
   </script>
+
 </body>
 </html>

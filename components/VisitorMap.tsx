@@ -59,6 +59,7 @@ export function VisitorMap() {
           <iframe
             title="Global Visitor Map"
             src="/visitor-map.html"
+            sandbox="allow-scripts"
             width={MAP_WIDTH}
             height={MAP_HEIGHT}
             scrolling="no"

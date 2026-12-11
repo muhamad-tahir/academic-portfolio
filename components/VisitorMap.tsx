@@ -6,31 +6,6 @@ import { useEffect, useRef, useState } from "react";
 const MAP_WIDTH = 453;
 const MAP_HEIGHT = 233;
 
-const mapHTML = `
-<!DOCTYPE html>
-<html>
-  <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <base target="_blank" />
-    <style>
-      html, body {
-        margin: 0;
-        padding: 0;
-        background: transparent;
-        overflow: hidden;
-      }
-    </style>
-  </head>
-  <body>
-    <script
-      type="text/javascript"
-      id="mapmyvisitors"
-      src="https://mapmyvisitors.com/map.js?cl=e5eee6&w=453&t=n&d=cyH5MDpmVTYXWqAKoVFs6DdMC5DAjh2Ei5TCCfnrNhc&co=526b58&cmo=e05252&cmn=f4c542">
-    </script>
-  </body>
-</html>
-`;
-
 export function VisitorMap() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -83,8 +58,7 @@ export function VisitorMap() {
         >
           <iframe
             title="Global Visitor Map"
-            srcDoc={mapHTML}
-            sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+            src="/visitor-map.html"
             width={MAP_WIDTH}
             height={MAP_HEIGHT}
             scrolling="no"

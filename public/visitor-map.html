@@ -1,9 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
+
+  <title>Global Visitor Map</title>
 
   <style>
     html, body {
@@ -32,24 +35,12 @@
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: fill;
       transform-origin: center center;
       transition: transform 0.2s ease;
       pointer-events: none;
       user-select: none;
-
-      /* Hide original zoom buttons */
-      clip-path: polygon(
-        0 0,
-        100% 0,
-        100% 100%,
-        23px 100%,
-        23px calc(100% - 42px),
-        0 calc(100% - 42px)
-      );
     }
 
-    /* Custom zoom controls */
     .zoom-controls {
       position: absolute;
       bottom: 4px;
@@ -88,85 +79,415 @@
       color: #b1c8b5;
       cursor: default;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      #visitor-map {
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 
 <body>
 
-  <div id="map-container">
+<div id="map-container">
 
-    <img
-      id="visitor-map"
-      src="https://mapmyvisitors.com/map.png?cl=e5eee6&amp;w=453&amp;t=n&amp;d=cyH5MDpmVTYXWqAKoVFs6DdMC5DAjh2Ei5TCCfnrNhc&amp;co=526b58&amp;cmo=e05252&amp;cmn=f4c542"
-      alt="Global visitor locations"
-      draggable="false"
-    />
+  <!-- Simplified Natural Earth world map -->
 
-    <div class="zoom-controls">
+  <svg
+    id="visitor-map"
+    viewBox="0 0 720 300"
+    preserveAspectRatio="none"
+    xmlns="http://www.w3.org/2000/svg"
+    role="img"
+    aria-label="Global visitor locations"
+  >
 
-      <button
-        id="zoom-in"
-        type="button"
-        aria-label="Zoom in"
-      >+</button>
+    <rect width="720" height="300" fill="#526b58"/>
 
-      <button
-        id="zoom-out"
-        type="button"
-        aria-label="Zoom out"
-      >−</button>
+    <path fill="#e5eee6" fill-rule="evenodd" d="
+      M206,172 201,162 198,166 189,160 185,153
+      153,143 149,140 148,134 130,116 141,134
+      136,131 125,114 119,111 111,99 111,84
+      115,86 114,82 105,78 92,64 66,58
+      57,62 59,57 43,68 30,71 46,62
+      36,63 29,59 29,56 38,52 38,50
+      24,49 37,48 26,43 47,37 87,42
+      104,39 142,45 144,43 157,45 165,43
+      168,45 172,42 167,38 172,36 185,46
+      189,40 198,43 197,46 188,47 172,58
+      171,62 175,66 195,70 200,78 203,75
+      200,71 207,67 203,62 205,60 204,55
+      212,55 221,58 221,62 225,64 231,59
+      236,67 248,73 249,76 240,80 227,80
+      218,86 230,82 231,88 237,88 239,86
+      240,88 229,93 228,91 231,89 226,90
+      219,94 220,97 209,101 210,103 208,106
+      207,102 209,109 197,117 199,130
+      193,120 187,119 181,120 181,122
+      172,121 165,125 164,135 168,142
+      177,142 179,138 186,137 182,148
+      193,149 192,158 196,162 201,161
+      206,163 216,155 217,162 220,156
+      224,159 236,159 235,160 246,168
+      257,172 260,177 259,180 263,182
+      280,186 290,191 290,198 283,206
+      278,224 265,230 262,237 252,249
+      243,248 246,254 242,257 235,258
+      235,262 230,262 233,265 225,271
+      228,276 222,281 224,285 218,288
+      210,285 209,277 212,274 209,273
+      215,265 211,266 217,245 220,220
+      217,215 208,209 198,192 200,185
+      198,182 Z
 
-    </div>
+      M199,134 211,140 204,140 196,135 190,136 Z
+      M103,79 108,79 113,83 Z
+      M200,53 186,53 188,49 Z
+      M14,51 3,48 0,50 0,42 11,47 20,48 Z
+
+      M155,42 133,43 125,40 135,39 121,37
+      130,33 144,37 143,34 147,34 158,40 Z
+
+      M167,37 155,35 155,34 165,32 Z
+      M114,38 108,36 112,33 110,31 129,33 Z
+      M168,33 175,32 179,32 169,36 Z
+
+      M136,30 125,30 129,27 142,29
+      139,27 141,26 149,29 132,31 Z
+
+      M166,26 182,29 200,30 180,31 Z
+      M155,29 163,27 165,29 Z
+      M126,27 114,28 128,25 Z
+      M149,22 158,22 161,24 150,23 152,23 Z
+      M188,21 174,23 167,20 175,17 Z
+      M211,286 218,288 223,285 230,289 222,291 Z
+
+      M334,164 325,151 328,144 326,136
+      348,108 356,110 379,105 382,106
+      381,112 398,119 403,114 428,118
+      432,107 415,107 412,101 427,96
+      443,97 433,90 438,85 430,87 428,91
+      425,89 427,88 422,87 415,95 418,98
+      405,99 408,105 405,107 399,97
+      386,89 385,92 397,100 394,99
+      392,104 391,100 378,91 366,94
+      356,107 342,106 341,94 357,92
+      358,88 351,83 357,83 356,80
+      376,73 377,66 381,65 379,69
+      382,72 399,71 403,70 403,65
+      408,66 407,62 418,60 403,59
+      403,54 411,50 408,48 396,54
+      394,57 398,60 392,68 386,69
+      381,61 371,63 370,56 398,40
+      416,38 442,45 437,48 426,47
+      434,52 434,50 439,51 444,47
+      448,48 447,43 452,44 453,47
+      467,42 480,43 481,40 497,44
+      493,38 500,34 506,36 504,37
+      507,43 503,47 505,48 510,44
+      506,37 509,34 513,38 515,35
+      523,36 521,33 569,25 588,28
+      579,32 614,33 623,38 625,36
+      640,37 638,35 641,34 678,38
+      682,41 720,42 720,50 715,51
+      718,55 701,60 687,60 684,64
+      686,65 684,70 674,78 672,66
+      689,55 680,59 679,56 673,57
+      668,60 670,62 644,62 630,71
+      640,72 643,76 636,87 615,100
+      618,110 613,111 614,106 609,104
+      611,101 602,102 603,98 596,102
+      598,105 605,105 598,110 604,117
+      603,124 592,134 581,139 577,137
+      572,140 579,153 578,157 570,163
+      560,153 558,162 566,169 568,177
+      563,174 557,164 554,146 548,148
+      549,144 543,134 534,137 521,148
+      520,159 515,164 507,148 505,137
+      501,138 493,129 475,129 473,126
+      469,127 463,124 460,120 456,120
+      464,132 468,132 473,127 474,132
+      480,135 471,146 447,155 445,146
+      429,124 430,121 430,120 428,125
+      425,120 435,143 445,157 449,159
+      462,156 462,159 455,172 438,189
+      440,212 430,220 431,228 425,231
+      425,237 420,242 412,248 397,248
+      390,234 383,213 387,204 386,197
+      378,182 380,174 377,170 372,171
+      365,167 344,171 Z
+
+      M459,100 458,105 468,106 465,100
+      469,98 467,96 466,98 461,91
+      466,89 466,86 453,91 Z
+
+      M223,143 217,145 211,143 215,143 214,140 Z
+      M252,83 254,87 241,84 248,77 246,80 Z
+      M349,71 346,75 340,76 341,72 Z
+
+      M349,69 348,64 354,63 352,65
+      356,65 354,68 363,75 363,77
+      348,80 353,77 349,76 354,72 Z
+
+      M312,50 316,50 311,49 316,47
+      331,47 333,50 323,53 Z
+
+      M226,42 222,43 236,46 232,50
+      224,47 231,53 222,53 228,56
+      203,51 212,49 213,44 202,40
+      183,39 180,36 183,33 188,32
+      188,35 195,32 198,36 204,34 Z
+
+      M296,16 336,17 320,20 325,20
+      321,22 323,26 317,27 320,28
+      319,30 321,31 313,33 315,36
+      310,35 316,39 309,37 307,40
+      315,40 280,49 274,55 273,60
+      263,58 257,53 252,46 258,40
+      251,41 251,38 257,39 248,37
+      251,35 243,29 223,28 217,26
+      226,25 213,24 229,21 224,20
+      239,16 271,17 266,15 290,13 318,15 Z
+
+      M177,16 214,14 236,15 206,21
+      209,23 199,28 181,27 183,24
+      190,25 184,23 190,21 186,20 196,19 Z
+
+      M392,26 388,25 389,25 381,21 403,22 Z
+      M404,19 415,20 395,19 Z
+
+      M460,213 454,230 448,230
+      447,224 449,212 455,209 458,204 Z
+
+      M591,197 577,196 571,194 572,192 582,193 Z
+      M565,188 557,176 551,169 563,176
+      572,186 572,192 Z
+
+      M598,178 592,188 580,186 578,179
+      594,166 598,169 595,174 Z
+
+      M523,167 520,166 520,160 524,165 Z
+      M496,28 477,31 471,35 475,39 463,37 471,30 Z
+      M559,24 564,21 571,23 570,23 Z
+      M542,19 552,18 560,20 556,22 Z
+
+      M708,263 701,272 693,272 706,261 Z
+      M651,265 649,261 657,262 656,266 Z
+      M708,258 709,255 705,249
+      712,255 717,255 710,263 Z
+
+      M623,243 596,250 590,248
+      592,244 587,232 588,233
+      587,225 602,219 611,208
+      619,210 625,202 633,204
+      631,210 640,215 645,201
+      653,218 661,225 667,236
+      660,255 653,258 641,256
+      636,249 634,251 636,246 632,250 Z
+
+      M654,195 661,201 649,195 645,199
+      635,197 637,195 636,191 626,188
+      624,186 627,184 621,182 628,182
+      631,187 637,183 649,188 655,192 Z
+
+      M602,183 607,181 603,184 606,189
+      605,191 602,185 601,191 599,191
+      600,180 610,177 Z
+
+      M612,167 604,166 612,161 Z
+      M608,152 608,155 601,152
+      601,143 605,144 603,151 Z
+
+      M630,111 622,112 624,114 620,117
+      619,113 625,109 631,109 643,97
+      641,110 632,113 Z
+
+      M640,97 644,89 651,93 Z
+      M647,88 644,88 643,76 645,71
+      649,82 646,81 Z
+
+      M650,29 638,31 634,29 638,28 Z
+    "/>
+
+    <!-- Actual visitor dots appear here -->
+
+    <g id="visitor-dots" aria-hidden="true"></g>
+
+  </svg>
+
+  <div class="zoom-controls">
+
+    <button
+      id="zoom-in"
+      type="button"
+      aria-label="Zoom in"
+    >+</button>
+
+    <button
+      id="zoom-out"
+      type="button"
+      aria-label="Zoom out"
+    >−</button>
 
   </div>
 
-  <script>
-    const map = document.getElementById("visitor-map");
-    const container = document.getElementById("map-container");
-    const zoomIn = document.getElementById("zoom-in");
-    const zoomOut = document.getElementById("zoom-out");
+</div>
 
-    let zoom = 1;
-    let x = 0;
-    let y = 0;
+<script>
 
-    let dragging = false;
-    let startX = 0;
-    let startY = 0;
+  const API =
+    "https://portfolio-tracker.tahermalyek.workers.dev/map";
 
-    function updateMap() {
-      const maxX = container.clientWidth * (zoom - 1) / 2;
-      const maxY = container.clientHeight * (zoom - 1) / 2;
+  const map = document.getElementById("visitor-map");
+  const container = document.getElementById("map-container");
+  const zoomIn = document.getElementById("zoom-in");
+  const zoomOut = document.getElementById("zoom-out");
+  const dots = document.getElementById("visitor-dots");
 
-      x = Math.max(-maxX, Math.min(maxX, x));
-      y = Math.max(-maxY, Math.min(maxY, y));
+  const svgNS = "http://www.w3.org/2000/svg";
 
-      map.style.transform =
-        `translate(${x}px, ${y}px) scale(${zoom})`;
+  let zoom = 1;
+  let x = 0;
+  let y = 0;
 
-      zoomIn.disabled = zoom >= 3;
-      zoomOut.disabled = zoom <= 1;
-    }
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+  let loading = false;
 
-    zoomIn.addEventListener("click", function() {
-      zoom = Math.min(zoom + 0.5, 3);
-      updateMap();
-    });
+  // Load actual visitor locations from Cloudflare
 
-    zoomOut.addEventListener("click", function() {
-      zoom = Math.max(zoom - 0.5, 1);
+  async function loadVisitors() {
 
-      if (zoom === 1) {
-        x = 0;
-        y = 0;
+    if (loading) return;
+
+    loading = true;
+
+    try {
+
+      const response = await fetch(API, {
+        cache: "no-store",
+        credentials: "omit"
+      });
+
+      if (!response.ok) {
+        throw new Error("Map API unavailable");
       }
 
-      updateMap();
-    });
+      const locations = await response.json();
 
-    container.addEventListener("pointerdown", function(event) {
+      if (!Array.isArray(locations)) {
+        throw new Error("Invalid map response");
+      }
+
+      const fragment = document.createDocumentFragment();
+
+      const seen = new Set();
+
+      for (const point of locations) {
+
+        const { latitude, longitude } = point || {};
+
+        if (
+          !Number.isFinite(latitude) ||
+          !Number.isFinite(longitude) ||
+          latitude < -60 ||
+          latitude > 90 ||
+          longitude < -180 ||
+          longitude > 180
+        ) continue;
+
+        const key = latitude + "," + longitude;
+
+        if (seen.has(key)) continue;
+
+        seen.add(key);
+
+        const px = (longitude + 180) * 2;
+        const py = (90 - latitude) * 2;
+
+        const dot = document.createElementNS(
+          svgNS,
+          "circle"
+        );
+
+        dot.setAttribute("cx", px);
+        dot.setAttribute("cy", py);
+        dot.setAttribute("r", "3.3");
+        dot.setAttribute("fill", "#f4c542");
+        dot.setAttribute("stroke", "#e05252");
+        dot.setAttribute("stroke-width", "1.1");
+
+        fragment.appendChild(dot);
+      }
+
+      dots.replaceChildren(fragment);
+
+    } catch (error) {
+
+      console.warn(
+        "Visitor map unavailable:",
+        error.message
+      );
+
+    } finally {
+
+      loading = false;
+
+    }
+  }
+
+  // Zoom and pan controls
+
+  function updateMap() {
+
+    const maxX =
+      container.clientWidth * (zoom - 1) / 2;
+
+    const maxY =
+      container.clientHeight * (zoom - 1) / 2;
+
+    x = Math.max(-maxX, Math.min(maxX, x));
+    y = Math.max(-maxY, Math.min(maxY, y));
+
+    map.style.transform =
+      `translate(${x}px, ${y}px) scale(${zoom})`;
+
+    zoomIn.disabled = zoom >= 3;
+    zoomOut.disabled = zoom <= 1;
+  }
+
+  zoomIn.addEventListener("click", function() {
+
+    zoom = Math.min(zoom + 0.5, 3);
+
+    updateMap();
+
+  });
+
+  zoomOut.addEventListener("click", function() {
+
+    zoom = Math.max(zoom - 0.5, 1);
+
+    if (zoom === 1) {
+
+      x = 0;
+      y = 0;
+
+    }
+
+    updateMap();
+
+  });
+
+  container.addEventListener(
+    "pointerdown",
+    function(event) {
+
       if (event.target.closest("button")) return;
       if (zoom === 1) return;
+      if (!event.isPrimary || event.button !== 0) return;
 
       dragging = true;
 
@@ -174,30 +495,80 @@
       startY = event.clientY - y;
 
       container.setPointerCapture(event.pointerId);
-      map.style.transition = "none";
-    });
 
-    container.addEventListener("pointermove", function(event) {
-      if (!dragging) return;
+      map.style.transition = "none";
+
+    }
+  );
+
+  container.addEventListener(
+    "pointermove",
+    function(event) {
+
+      if (!dragging || !event.isPrimary) return;
 
       x = event.clientX - startX;
       y = event.clientY - startY;
 
       updateMap();
-    });
 
-    function stopDragging() {
-      dragging = false;
-      map.style.transition = "transform 0.2s ease";
+    }
+  );
+
+  function stopDragging() {
+
+    dragging = false;
+
+    map.style.transition = "";
+
+  }
+
+  container.addEventListener(
+    "pointerup", stopDragging
+  );
+
+  container.addEventListener(
+    "pointercancel", stopDragging
+  );
+
+  container.addEventListener(
+    "lostpointercapture", stopDragging
+  );
+
+  window.addEventListener("resize", updateMap);
+
+  // Initialize map
+
+  updateMap();
+
+  loadVisitors();
+
+  // Automatically refresh every 60 seconds
+
+  setInterval(function() {
+
+    if (!document.hidden) {
+
+      loadVisitors();
+
     }
 
-    container.addEventListener("pointerup", stopDragging);
-    container.addEventListener("pointercancel", stopDragging);
+  }, 60000);
 
-    window.addEventListener("resize", updateMap);
+  document.addEventListener(
+    "visibilitychange",
+    function() {
 
-    updateMap();
-  </script>
+      if (!document.hidden) {
+
+        loadVisitors();
+
+      }
+
+    }
+  );
+
+</script>
 
 </body>
 </html>
